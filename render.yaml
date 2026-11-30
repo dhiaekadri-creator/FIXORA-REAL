@@ -2,18 +2,14 @@ services:
   - type: web
     name: fixora-platform
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm install
     startCommand: npm start
-    disk:
-      name: fixora-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: NODE_ENV
         value: production
       - key: DATA_FILE
-        value: /var/data/fixora.json
+        value: /tmp/fixora.json
       - key: SESSION_KEYS
         generateValue: true
       - key: ADMIN_EMAIL
